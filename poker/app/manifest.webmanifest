@@ -1,0 +1,17 @@
+{
+  "name": "Покерный тренажёр",
+  "short_name": "Покер",
+  "description": "Учитесь покеру с тренером: уроки, задания, игра с ботами и разбор ходов",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#041d14",
+  "background_color": "#041d14",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
