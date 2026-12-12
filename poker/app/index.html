@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041d14">
+<title>Покерный тренажёр</title>
+<meta name="description" content="Учитесь покеру с тренером: уроки, задания, игра с ботами и разбор ходов">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Покер">
+<meta name="format-detection" content="telephone=no">
+  <script type="module" crossorigin src="./assets/index-Dhk4iqI_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4yE8ktr.css">
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <div class="logo">♠</div>
+    <div class="grow"><h1>Покерный тренажёр</h1><div class="sub">Холдем 6-max · кэш · 100bb</div></div>
+    <div id="sess"></div>
+    <button class="gear" data-goto="settings" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+  </header>
+  <main>
+    <section id="v-train"></section>
+    <section id="v-play" hidden></section>
+    <section id="v-ranges" hidden></section>
+    <section id="v-calc" hidden></section>
+    <section id="v-learn" hidden></section>
+    <section id="v-stats" hidden></section>
+    <section id="v-settings" hidden></section>
+  </main>
+</div>
+<nav class="tabs" id="tabs">
+  <button data-tab="train"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M10 4l9 2-3 14"/></svg></span>Тренировка</button>
+  <button data-tab="play"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5v2M12 17v2M4 12h2M18 12h2"/></svg></span>Игра</button>
+  <button data-tab="ranges"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>Диапазоны</button>
+  <button data-tab="learn"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-1 .2M20 5v13h-7"/></svg></span>Теория</button>
+  <button data-tab="stats"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg></span>Прогресс</button>
+</nav>
+</body>
+</html>
