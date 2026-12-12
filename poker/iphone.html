@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041d14">
+<title>Покерный тренажёр на iPhone — как установить</title>
+<meta name="description" content="Как открыть «Покерный тренажёр» на iPhone и добавить его на экран «Домой»: три шага, без App Store и регистрации.">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="app/icons/favicon-32.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #f1f6f2; background: #041d14; }
+  main { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 28px) 20px 60px; }
+  .hero { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+  .hero img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+  .sub { color: #9dbcad; font-size: 15px; margin-top: 4px; }
+  h2 { font-size: 20px; margin: 34px 0 10px; color: #f6c84c; }
+  a { color: #7ad7ff; }
+  .open { display: block; text-align: center; background: #f6c84c; color: #1d1404; font-weight: 700; font-size: 18px; text-decoration: none; padding: 15px; border-radius: 14px; margin: 18px 0 8px; }
+  .muted { color: #9dbcad; font-size: 15px; }
+  .card { background: #0b3225; border: 1px solid #1d5a44; border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 16px 16px 16px 62px; background: #0b3225; border: 1px solid #1d5a44; border-radius: 16px; margin: 12px 0; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: #f6c84c; color: #1d1404; font-weight: 800; display: grid; place-items: center; }
+  .pic { margin-top: 12px; background: #f2f2f7; color: #111; border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+  .bar { display: flex; justify-content: space-around; align-items: center; color: #3478f6; }
+  .bar svg { width: 26px; height: 26px; }
+  .hl { outline: 3px solid #ff3b30; outline-offset: 4px; border-radius: 6px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 4px; border-bottom: 1px solid #d8d8de; }
+  .row:last-child { border-bottom: 0; }
+  .row svg { width: 20px; height: 20px; color: #111; }
+  .row.hl { background: #fff; }
+  .addbar { display: flex; justify-content: space-between; font-weight: 600; }
+  .addbar .add { color: #3478f6; }
+  .addbar .add.hl { padding: 0 4px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .yes::marker { content: "✅ "; }
+  .no::marker { content: "➖ "; }
+  footer { margin-top: 40px; color: #6f9483; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <img src="app/icons/apple-touch-icon.png" alt="">
+  <div><h1>Покерный тренажёр на&nbsp;iPhone</h1><div class="sub">Учитесь покеру с тренером: уроки, задания, игра с ботами и разбор ходов</div></div>
+</div>
+
+<p>Для iPhone и iPad есть веб-версия. Её не нужно искать в App Store: тренажёр открывается в Safari, а после добавления на экран «Домой» запускается со своего значка, как обычное приложение, и работает без интернета. Это бесплатно, регистрация не нужна.</p>
+
+<a class="open" href="app/">Открыть тренажёр</a>
+<p class="muted" style="text-align:center">Ссылка для друзей: <a href="https://ky4-man.github.io/ritm-releases/poker/app/">ky4-man.github.io/ritm-releases/poker/app/</a></p>
+
+<h2>Как добавить на экран «Домой»</h2>
+<ol class="steps">
+  <li>
+    <b>Откройте ссылку в Safari.</b> Это важно: в Chrome, Яндекс Браузере и встроенных браузерах Telegram и WhatsApp нужного пункта может не быть. Если ссылка открылась в другом месте, скопируйте её и вставьте в Safari.
+  </li>
+  <li>
+    <b>Нажмите кнопку «Поделиться»</b> — квадрат со стрелкой вверх. В новых iOS она внизу экрана (иногда сначала нужно нажать «•••» справа от адреса), на iPad — вверху справа.
+    <div class="pic bar" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+    </div>
+  </li>
+  <li>
+    <b>Прокрутите список вниз и выберите «На экран „Домой“».</b>
+    <div class="pic" aria-hidden="true">
+      <div class="row"><span>Добавить в избранное</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.3-.9z"/></svg></div>
+      <div class="row hl"><span><b>На экран «Домой»</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div>
+      <div class="row"><span>Найти на странице</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></div>
+    </div>
+  </li>
+  <li>
+    <b>Нажмите «Добавить»</b> в правом верхнем углу. На экране «Домой» появится значок <b>«Покер»</b> — теперь открывайте тренажёр с него.
+    <div class="pic addbar" aria-hidden="true"><span style="color:#3478f6;font-weight:400">Отменить</span><span>На экран «Домой»</span><span class="add hl">Добавить</span></div>
+  </li>
+</ol>
+
+<h2>Что работает на iPhone</h2>
+<ul>
+  <li class="yes">Всё обучение: путь новичка, тренировки до и после флопа, раздачи с объяснениями, повтор ошибок.</li>
+  <li class="yes">Игра с ботами и тренером, таблицы диапазонов, калькулятор шансов, словарь.</li>
+  <li class="yes">Опыт, звания, лиги, задания дня, достижения.</li>
+  <li class="yes">Работа без интернета — после первого открытия.</li>
+  <li class="no">Ежедневных напоминаний и вибрации пока нет — это умеет только версия для Android.</li>
+  <li class="no">Рекламы нет.</li>
+</ul>
+
+<h2>Чтобы прогресс не потерялся</h2>
+<div class="card">
+  <p style="margin-top:0">Статистика хранится только на вашем телефоне. iPhone иногда очищает данные сайтов, которые долго не открывали, — особенно если тренажёр запускают из Safari, а не со значка на экране «Домой».</p>
+  <p style="margin-bottom:0">Поэтому изредка делайте копию: <b>«Прогресс» → «Сохранить копию» → «Сохранить в Файлы»</b>. Восстановить: <b>«Загрузить копию»</b> и выбрать этот файл. Так же прогресс переносится на другой телефон — в том числе с Android на iPhone и обратно.</p>
+</div>
+
+<h2>Обновления</h2>
+<p>Ничего делать не нужно: новая версия загрузится сама, когда вы откроете тренажёр с интернетом. Она включится со следующего запуска.</p>
+
+<h2>Что-то не получается?</h2>
+<p>Напишите на <a href="mailto:ritm.app.help@gmail.com">ritm.app.help@gmail.com</a> — приложите снимок экрана и модель iPhone.</p>
+
+<footer>Покерный тренажёр — только обучение, без игры на деньги. 18+. <a href="privacy.html">Политика конфиденциальности</a></footer>
+</main>
+</body>
+</html>
