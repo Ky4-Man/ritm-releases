@@ -40,8 +40,18 @@
 <li>From your personal plan the family sees, for the next 14 days, only activity times and — as you choose — their type, the word “busy”, or the name. You can also set this for a single activity. If you show an activity’s name to one person, it is stored in a separate document that only you and that person can access. Notes, journals, summaries and free time are never shared. You can hide a whole day.</li>
 <li>The schedule of a person “without a phone” (for example, a child) is kept by the adult who added them: only the name and activity times that adult enters go to the family.</li>
 <li>For notifications (“you got a task”, “you’re invited”) the cloud stores your phone’s Firebase Cloud Messaging address (Google LLC). Notifications are sent by our server on Cloudflare Workers (Cloudflare, Inc.); it checks that sender and recipient are in the same family; it doesn’t keep the notifications, and technical server logs are deleted after a few days.</li>
-<li>Subscription: the cloud stores the subscription end date and how it was obtained (trial, code, transfer). If you pay by bank transfer, the developer receives a request with your name, email, amount and the receipt screenshot you attach. It is used only to confirm the payment and for income records; we never receive bank card data. To check the payment, the request with the screenshot is sent to the developer’s private Telegram chat and stays in that chat.</li>
+<li>Subscription: what is stored when you buy it — see “Purchase” below.</li>
 <li>Leave a family in “Me” → “Ritm Family”. Your personal plan stays with you; tasks and events you added stay with the family. The creator can delete the family — then shared tasks, events and lists are erased for everyone.</li>
+</ul>
+
+<h2 id="purchase">Purchase — only if you subscribe to Ritm Family</h2>
+<ul>
+<li>The cloud (Cloud Firestore) keeps a subscription record: your account’s internal ID, end date, how it was obtained (trial, Google Play, bank transfer, activation code) and the date. It lets the subscription work on all your phones and keeps the trial from repeating.</li>
+<li>Google Play: Google processes the payment; we never receive card data. Our server on Cloudflare Workers checks with Google that the subscription is paid and keeps only its end date and purchase token.</li>
+<li>Bank transfer (RuStore, the website, and Google Play in Russia): the developer receives a request with your account’s internal ID, the name and email of your Google account, the period (month or year), amount, time, where the app was installed from (Google Play, RuStore or an APK file) and the receipt screenshot you attach. The sender name and amount on the receipt are used to match it with the bank deposit.</li>
+<li>The receipt screenshot is deleted from the cloud as soon as the developer decides (confirm or reject). A copy of the request with the screenshot is sent to the developer’s private Telegram chat and stays there for income records. The request itself without the screenshot (amount, date, decision and rejection reason) is kept for records.</li>
+<li>Activation code: the cloud records which account entered it and when.</li>
+<li>We never receive or store bank card or account data.</li>
 </ul>
 
 <h2>Shared places and “When I’m with…” — only in Ritm Family</h2>
