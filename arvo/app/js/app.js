@@ -6,8 +6,9 @@ import * as M from './model.js';
 import { h, icon, badge, button, row, card, segmented, sheet, menuSheet, pickSheet, currencySheet, moneyInput, dateInput, textInput, field, toast, toggle, confirmSheet, closeSheets, loadIcons, longPress, dayLabel } from './ui.js';
 import * as E from './entry.js';
 import * as S from './money.js';
+import { whatIfScreen } from './whatif.js';
 
-const VERSION = '1.0.0', SUPPORT = 'arvo.app.help@gmail.com';
+const VERSION = '1.1.0', SUPPORT = 'arvo.app.help@gmail.com';
 const root = document.getElementById('app');
 const ua = navigator.userAgent, isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -17,7 +18,7 @@ const veil = (s) => (hidden() ? '•••' : s);
 
 // ---------- вкладки ----------
 const TABS = [['today', 'tab_today', 'house', 'tab_today'], ['history', 'tab_history', 'list'], ['add'], ['reports', 'tab_reports', 'chart-pie'], ['more', 'tab_more', 'menu']];
-const SCREENS = { accounts: S.accountsScreen, limits: S.limitsScreen, categories: S.categoriesScreen, savings: S.savingsScreen, debts: S.debtsScreen, recurring: S.recurringScreen, currencies: S.currenciesScreen, settings: settingsScreen, data: dataScreen, about: aboutScreen, privacy: privacyScreen };
+const SCREENS = { accounts: S.accountsScreen, limits: S.limitsScreen, categories: S.categoriesScreen, savings: S.savingsScreen, debts: S.debtsScreen, recurring: S.recurringScreen, whatif: () => whatIfScreen(render), currencies: S.currenciesScreen, settings: settingsScreen, data: dataScreen, about: aboutScreen, privacy: privacyScreen };
 const NAMES = { today: () => t('tab_today'), history: () => t('tab_history'), reports: () => t('tab_reports'), more: () => t('tab_more') };
 const route = () => { const [a, b] = location.hash.replace(/^#\/?/, '').split('/'); return { tab: NAMES[a] ? a : 'today', sub: a === 'more' && SCREENS[b] ? b : null }; };
 const go = (path) => { location.hash = '#/' + path; };
@@ -177,7 +178,7 @@ function drill({ groupId, categoryId }, rows) {
 function moreScreen() {
   const tile = (ic, key, color, path) => h('button', { type: 'button', class: 'more-tile', onclick: () => go('more/' + path) }, badge(ic, color, 40), h('span', null, t(key)));
   const line = (ic, title, sub, path) => row({ lead: badge(ic, '#5E5CE6', 36), title, sub, chevron: true, onclick: () => go('more/' + path) });
-  return { title: t('tab_more'), body: [h('div', { class: 'more-grid' }, tile('wallet', 'tile_accounts', '#5E5CE6', 'accounts'), tile('target', 'tile_limits', '#E8833A', 'limits'), tile('layers', 'tile_categories', '#D94F70', 'categories'), tile('piggy-bank', 'tile_savings', '#2F9E55', 'savings'), tile('handshake', 'tile_debts', '#2E86AB', 'debts'), tile('repeat', 'tile_recurring', '#3A9FA0', 'recurring')),
+  return { title: t('tab_more'), body: [h('div', { class: 'more-grid' }, tile('wallet', 'tile_accounts', '#5E5CE6', 'accounts'), tile('target', 'tile_limits', '#E8833A', 'limits'), tile('layers', 'tile_categories', '#D94F70', 'categories'), tile('piggy-bank', 'tile_savings', '#2F9E55', 'savings'), tile('handshake', 'tile_debts', '#2E86AB', 'debts'), tile('repeat', 'tile_recurring', '#3A9FA0', 'recurring'), tile('calculator', 'tile_whatif', '#5E5CE6', 'whatif')),
     card(line('download', t('more_backup'), db.settings.lastBackup ? t('w_backup_last', new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long' }).format(db.settings.lastBackup)) : t('w_backup_never'), 'data'), line('settings', t('settings_title'), null, 'settings'), line('coins', t('currencies_title'), M.base(), 'currencies'), line('info', t('about_title'), null, 'about'), isIos && !standalone && row({ lead: badge('smartphone', '#5E5CE6', 36), title: t('w_install_row'), chevron: true, onclick: installSheet })),
     h('p', { class: 'foot' }, t('w_footer', VERSION))] };
 }

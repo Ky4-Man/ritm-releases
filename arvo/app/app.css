@@ -210,3 +210,6 @@ button.row:active{opacity:.6}
 .steps li svg{color:var(--accent)}
 .steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--fill);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.wi-verdict{font-weight:700;font-size:18px}.wi-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.wi-line span{color:var(--sub)}.wi-line b{white-space:nowrap}
+.wi-bar{margin-top:12px}.wi-bar div{display:flex;justify-content:space-between;gap:12px}.wi-bar i{display:block;height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}.wi-bar u{display:block;height:100%;border-radius:5px}
+.more-grid+.card,.seg+div>.card:first-child{margin-top:12px}

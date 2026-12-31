@@ -16,7 +16,7 @@ export async function setLang(wanted) {
 }
 const fill = (s, args) => s.replace(/%(?:(\d)\$)?[sd]/g, (_, n) => args[n ? n - 1 : 0]).replace(/%%/g, '%');
 export const t = (key, ...args) => fill(S[key] ?? key, args);
-export function plural(key, n) { const f = P[key] || {}; return fill(f[rules.select(n)] ?? f.other ?? '%d', [n]); }
+export function plural(key, n, ...rest) { const f = P[key] || {}; return fill(f[rules.select(n)] ?? f.other ?? '%d', [n, ...rest]); }
 /** Дата для показа; дни считаются в UTC, чтобы часовой пояс их не сдвигал. */
 export const fmtDay = (day, opts = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat(lang, { ...opts, timeZone: 'UTC' }).format(new Date(day * 86400000));
 export const cap = (s) => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);

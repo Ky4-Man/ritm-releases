@@ -608,3 +608,17 @@ export function liveAmount(text, lang, digits) {
   const [g, d] = separators(lang), raw = liveRaw(text, lang), [i, f] = raw.split('.');
   return groupInt(i, g) + (f === undefined || digits === 0 ? '' : d + f.slice(0, digits));
 }
+
+/** «Что если купить?»: то же, что WhatIf.calculate в Android. Всё в минимальных единицах основной валюты. */
+const evenDiv = (a, b) => { const q = Math.floor(a / b), r = a - q * b; return r * 2 > b || (r * 2 === b && q % 2) ? q + 1 : q; };
+export function pace(daily) {
+  if (!daily.length) return 0;
+  const kept = [...daily].sort((a, b) => a - b).slice(0, daily.length - Math.floor(daily.length / 10));
+  return evenDiv(kept.reduce((a, b) => a + b, 0), kept.length);
+}
+export function whatIf({ free, days, pace: p, spare, price, months = 1 }) {
+  const d = Math.max(1, days), payNow = Math.ceil(price / Math.max(1, months)), endBefore = free - p * d, endAfter = endBefore - payNow;
+  const verdict = free - payNow < 0 ? 'no' : endAfter < 0 ? 'tight' : 'easy', need = price - Math.max(0, endBefore);
+  const wait = verdict === 'easy' || spare <= 0 || need <= 0 ? null : Math.min(600, Math.ceil(need / spare));
+  return { payNow, perDayBefore: evenDiv(free, d), perDayAfter: evenDiv(free - payNow, d), endBefore, endAfter, verdict, wait };
+}
