@@ -14,25 +14,26 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Покер">
 <meta name="format-detection" content="telephone=no">
-  <script type="module" crossorigin src="./assets/index-Dkr7HixN.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DfhaJ-LC.css">
+  <script type="module" crossorigin src="./assets/index-NFZYLupG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMU69_Ry.css">
 </head>
 <body>
 <div class="app">
   <header class="appbar">
     <div class="logo"><img src="./icons/icon-192.png" alt=""></div>
-    <div class="grow"><h1>Покерный тренажёр</h1></div>
+    <div class="grow"><h1 id="ttl">Покерный тренажёр</h1></div>
     <div id="sess"></div>
   </header>
   <main>
-    <section id="v-home"></section>
-    <section id="v-hub" hidden></section>
-    <section id="v-train" hidden></section>
     <section id="v-play" hidden></section>
+    <section id="v-gym" hidden></section>
+    <section id="v-hub" hidden></section>
+    <section id="v-stats" hidden></section>
+    <section id="v-home" hidden></section>
+    <section id="v-train" hidden></section>
     <section id="v-ranges" hidden></section>
     <section id="v-calc" hidden></section>
     <section id="v-learn" hidden></section>
-    <section id="v-stats" hidden></section>
     <section id="v-settings" hidden></section>
     <section id="v-ach" hidden></section>
     <section id="v-statsx" hidden></section>
@@ -44,11 +45,6 @@
     <section id="v-plan" hidden></section>
   </main>
 </div>
-<nav class="tabs" id="tabs">
-  <button data-tab="home"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Сегодня</button>
-  <button data-tab="hub"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-1 .2M20 5v13h-7"/></svg></span>Учиться</button>
-  <button data-tab="play"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M10 6V5a2 2 0 012-2h7a2 2 0 012 2v11a2 2 0 01-2 2h-5"/><path d="M8.5 11.5l-2 2.5 2 2.5 2-2.5z"/></svg></span>Играть</button>
-  <button data-tab="stats"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Я</button>
-</nav>
+<nav class="tabs" id="tabs"></nav>
 </body>
 </html>
